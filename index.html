@@ -19,7 +19,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Chewy&family=Baloo+2:wght@400;600;700&display=swap"
     rel="stylesheet">
-  <style>
+  <style id="css-dasar">
     /* Semua warna SOLID. Tidak ada gradasi di mana pun. */
     :root {
       --malam: #221a3b;
@@ -1109,7 +1109,23 @@
         transition: none
       }
     }
-
+  </style>
+  <style id="tema-klasik" media="not all">
+    /* =====================================================
+       TEMA AWAL (tanpa kaca): nilai pengganti untuk variabel kaca
+       yang dipakai fitur timer, balasan, dan voice note.
+       ===================================================== */
+    :root {
+      --kaca: var(--panel);
+      --kaca2: var(--chip);
+      --blur: none;
+      --kilap: 0 0 0 0 transparent;
+      --bayang: 0 5px 0 #17102b;
+      --bayang-kecil: 0 4px 0 #17102b;
+    }
+    .cairan { display: none }
+  </style>
+  <style id="tema-glass" media="not all">
     /* =====================================================
        TEMA LIQUID GLASS
        Kaca = isi putih transparan + blur latar + kilau tipis di tepi.
@@ -1339,7 +1355,8 @@
     @media (prefers-reduced-motion: reduce) {
       .cairan i { animation: none }
     }
-
+  </style>
+  <style id="css-fitur">
     /* ---- timer di bawah pemutar ---- */
     .kontrol.sekunder { gap: 10px; flex-wrap: wrap }
     .kontrol .kecepatan { display: inline-flex; align-items: center; justify-content: center }
@@ -1510,7 +1527,274 @@
     .vn-kontrol .bar .jalur, .vn-kontrol .bar .isi { height: 6px }
     .vn-kontrol .bar .titik { width: 14px; height: 14px; margin-left: -7px }
     .vn-waktu { flex: none; font-size: .78rem; font-weight: 600; color: rgba(255, 243, 226, .8); font-variant-numeric: tabular-nums }
+    /* ---- boneka beruang: rebahan di atas pemutar ---- */
+    .boneka { position: relative; z-index: 2; display: flex; justify-content: flex-end; padding-right: 30px; margin: -6px 0 -9px; pointer-events: none }
+    .boneka svg { width: 190px; height: auto; overflow: visible; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent }
+    .boneka .mata-tutup, .boneka .b-nada, .boneka .b-z { display: none }
+    .boneka[data-s="tidur"] .mata-buka, .boneka[data-s="tidur"] .b-nada { display: none }
+    .boneka[data-s="tidur"] .mata-tutup, .boneka[data-s="tidur"] .b-z { display: inline }
+    .boneka[data-s="dengar"] .b-nada { display: inline }
+    .b-napas { transform-origin: 150px 112px; animation: napas 4.4s ease-in-out infinite }
+    .boneka[data-s="tidur"] .b-napas { animation-duration: 6s; animation-name: napas-tidur }
+    .b-kepala { transform-origin: 76px 108px; transition: transform 1.6s ease }
+    .boneka[data-s="tidur"] .b-kepala { transform: translateY(3px) rotate(-3deg) }
+    .b-telinga { transform-box: fill-box; transform-origin: 50% 90%; animation: kuping 7s ease-in-out infinite }
+    .kedip { transform-box: fill-box; transform-origin: center; animation: kedip 5s infinite }
+    .b-nada .n1 { animation: nada 3.6s ease-out infinite }
+    .b-nada .n2 { animation: nada 3.6s ease-out 1.8s infinite }
+    .b-z text { opacity: 0; animation: zz 4.2s ease-out infinite }
+    .b-z .z2 { animation-delay: 1.3s }
+    .b-z .z3 { animation-delay: 2.6s }
+    .boneka.lompat svg { animation: lompat .5s ease-out }
+
+    @keyframes napas { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(1.012, 1.06) } }
+    @keyframes napas-tidur { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(1.02, 1.11) } }
+    @keyframes kuping { 0%, 86%, 100% { transform: rotate(0) } 90% { transform: rotate(14deg) } 94% { transform: rotate(-4deg) } }
+    @keyframes kedip { 0%, 93%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
+    @keyframes nada { 0% { opacity: 0; transform: translate(0, 8px) } 20% { opacity: 1 } 100% { opacity: 0; transform: translate(8px, -16px) } }
+    @keyframes zz { 0% { opacity: 0; transform: translate(0, 6px) } 25% { opacity: 1 } 100% { opacity: 0; transform: translate(10px, -14px) } }
+    @keyframes lompat { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-12px) scale(1.03, .97) } 65% { transform: translateY(0) scale(1.04, .94) } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .b-napas, .b-telinga, .kedip, .b-nada .n1, .b-nada .n2, .b-z text, .boneka.lompat svg { animation: none }
+      .b-z text { opacity: 1 }
+      .b-nada .n1, .b-nada .n2 { opacity: 1 }
+    }
+    /* ---- kucing di atas daftar, di sebelah Favorit ---- */
+    .baris-filter .filter { flex: none }
+    .baris-filter .filter button { white-space: nowrap; display: inline-flex; align-items: center; gap: 5px }
+    .baris-filter { flex: 1 1 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px }
+    .kucing { position: relative; z-index: 2; margin: -8px 4px -26px 0; flex: 0 1 150px; min-width: 96px }
+    .kucing svg { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent }
+    .kucing .mata-senang, .kucing .k-hati { display: none }
+    .kucing[data-s="senang"] .mata-biasa, .kucing[data-s="senang"] .kedip { display: none }
+    .kucing[data-s="senang"] .mata-senang, .kucing[data-s="senang"] .k-hati { display: inline }
+    .k-napas { transform-origin: 100px 108px; animation: napas 4.6s ease-in-out infinite }
+    .kucing[data-s="senang"] .k-napas { animation-duration: 1.4s }
+    .k-ekor { transform-box: view-box; transform-origin: 150px 97px; animation: ekor 3.4s ease-in-out infinite }
+    .kucing[data-s="senang"] .k-ekor { animation-duration: 1s }
+    .k-kepala { transform-origin: 100px 90px }
+    .k-kuping { transform-box: fill-box; transform-origin: 50% 100%; animation: kuping 8s ease-in-out 2s infinite }
+    .k-hati .h1 { animation: nada 2.4s ease-out infinite }
+    .k-hati .h2 { animation: nada 2.4s ease-out 1.2s infinite }
+    .kucing.mengeong svg { animation: lompat .5s ease-out }
+
+    @keyframes ekor { 0%, 100% { transform: rotate(0) } 50% { transform: rotate(9deg) } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .k-napas, .k-ekor, .k-kuping, .k-hati .h1, .k-hati .h2, .kucing.mengeong svg { animation: none }
+    }
+
+    /* ---- hiasan khusus tema pink: disembunyikan di tema lain ---- */
+    .aksesoris, .boneka-hias { display: none }
+
+    /* ---- tombol ganti tema (kiri atas) ---- */
+    .tema-wrap { position: absolute; left: 0; top: 0; z-index: 6 }
+    .tema-wrap .tombol-pojok { position: relative; right: auto; top: auto; border-radius: 16px 16px 6px 16px }
+    .tema-menu {
+      position: absolute; left: 0; top: 54px; width: 196px; margin: 0; padding: 6px; list-style: none;
+      background: color-mix(in srgb, var(--malam) 84%, transparent); color: var(--teks);
+      -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+      border: 1px solid color-mix(in srgb, var(--teks) 16%, transparent);
+      border-radius: 18px 18px 18px 6px; box-shadow: var(--bayang);
+    }
+    .tema-menu[hidden] { display: none }
+    .tema-opsi {
+      display: flex; align-items: center; gap: 11px; width: 100%; padding: 8px 10px;
+      background: transparent; color: inherit; border: 0; border-radius: 12px;
+      font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+    }
+    .tema-opsi + .tema-opsi { margin-top: 2px }
+    .tema-opsi[aria-checked="true"] { background: color-mix(in srgb, var(--pink) 32%, transparent); font-weight: 700 }
+    .tema-opsi:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px }
+    .tema-sw { position: relative; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--sw1); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .2) }
+    .tema-sw::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px; border-radius: 50%; background: var(--sw2) }
+    .tema-opsi[aria-checked="true"] .tema-sw { box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .2), 0 0 0 2px var(--teks) }
   </style>
+  <style id="tema-pink" media="not all">
+    /* =====================================================
+       TEMA BARU: PINK TEDDY / SCRAPBOOK
+       Permukaan matte, bentuk kertas, aksen jahitan. Tanpa efek kaca/gradient.
+       ===================================================== */
+    :root {
+      --malam: #fff6f7;
+      --malam2: #fff0f2;
+      --panel: #ffffff;
+      --chip: #f8dce4;
+      --teks: #654b52;
+      --redup: #9b7d84;
+      --tinta: #62444d;
+      --pink: #ef9eb6;
+      --kuning: #f7d9a4;
+      --mint: #c6dfcf;
+      --biru: #c9dce9;
+      --jingga: #efc3a6;
+      --acc: var(--pink);
+      --gelap: #d47f9b;
+      --kaca: #fff;
+      --kaca2: #f8e5e9;
+      --blur: none;
+      --kilap: none;
+      --bayang: 0 5px 0 rgba(174, 117, 133, .13);
+      --bayang-kecil: 0 3px 0 rgba(174, 117, 133, .13);
+    }
+    body { background: #fff6f7; color: var(--teks); }
+    .cairan { display:none; }
+    .bintang i { background:#e9a0b4; opacity:.55; }
+    h1 { color:#a95f79; text-shadow:none; font-size:clamp(2rem, 8vw, 2.45rem); }
+    .sapa, footer { color:#987780; opacity:1; }
+    .bulan { background:#f5d6a0; box-shadow: inset -5px -5px 0 rgba(181,132,82,.10); }
+    .zz { color:#d78ba3; }
+    .zz i { color:#b2cdb8; }
+    .info,.info:nth-child(2) { background:#f9e4e9; color:#946477; box-shadow:none; border:1px solid #f1d2dc; }
+    .tombol-pojok,.filter button,.kembali,.kontrol button,.pilih button,.pasang {
+      background:#f8e3e9; color:#805968; border:1px solid #f0cbd7; box-shadow:0 3px 0 #e8c2ce;
+    }
+    .tombol-pojok[aria-pressed="true"],.filter button.aktif,.pilih button.aktif {
+      background:#e99ab3; color:#fff; border-color:#df8ca7; box-shadow:0 3px 0 #d17f9a;
+    }
+    .pesan {
+      background:#fff0d7; color:#72585a; border:1px solid #f1dfc5;
+      border-radius:8px 8px 8px 22px; transform:rotate(-.7deg);
+      box-shadow:3px 5px 0 #f0dfd0;
+    }
+    .pesan::before { display:block; background:#e7a4b8; opacity:.8; }
+    .pesan small { color:#b77b86; }
+    .lanjut { background:#dcecdf; color:#536d5b; box-shadow:0 4px 0 #b7d1bd; border-radius:22px 22px 8px 22px; }
+    .lanjut .ikon { color:#536d5b; }
+    .alat { align-items:center; }
+    .cari { background:#fff; color:#654b52; border:1.5px solid #efd5dc; box-shadow:0 3px 0 #f1e1e5; border-radius:18px; }
+    .cari::placeholder { color:#b99aa2; }
+    .cari:focus { outline:2px solid #e9a0b5; }
+    .daftar { gap:13px; }
+    .daftar li:nth-child(n) .kartu {
+      background:#f9e3e9; color:#674a53; border:1px solid #f0cbd6;
+      border-radius:19px 19px 19px 7px; padding:12px 58px 12px 12px;
+      box-shadow:0 4px 0 #edcbd5;
+    }
+    .daftar li:nth-child(4n+2) .kartu { background:#f9edda; border-color:#f0dfc2; box-shadow:0 4px 0 #ebddc8; }
+    .daftar li:nth-child(4n+3) .kartu { background:#e8f0e8; border-color:#d5e4d7; box-shadow:0 4px 0 #d1e0d3; }
+    .daftar li:nth-child(4n) .kartu { background:#e8eff5; border-color:#d4e0e9; box-shadow:0 4px 0 #d0dce6; }
+    .daftar li:nth-child(n) .kartu small { color:#967780; }
+    .daftar li:nth-child(n) .kartu .ikon { border-radius:15px; background:rgba(255,255,255,.72); box-shadow:none; }
+    .daftar li:nth-child(n) .fav svg { stroke:#a96e83; }
+    .daftar li:nth-child(n) .fav[aria-pressed="true"] svg { fill:#df7899; stroke:#df7899; }
+    .mini { background:#ead6dc; }
+    .mini i { background:#d989a5; }
+    .sampul .ikon { border-radius:26px 26px 26px 9px; box-shadow:0 5px 0 #e8c6d0; }
+    .sampul h2 { color:#a95f79; text-shadow:none; }
+    .pembuka { background:#fff; color:#73575f; border:1px solid #f0dce1; border-radius:20px 20px 20px 7px; box-shadow:0 4px 0 #f2e4e7; }
+    .pembuka::after { display:block; background:#fff; }
+    .panel { background:#fff; border:1px solid #f0dce1; border-radius:22px 22px 22px 8px; box-shadow:0 4px 0 #f0e0e4; }
+    .panel:nth-of-type(even) { border-radius:22px 22px 8px 22px; }
+    .panel h3 { color:#a96c82; }
+    .bar .jalur { background:#f4e6e9; box-shadow:inset 0 1px 2px rgba(116,75,87,.08); }
+    .bar .isi { background:#e99ab3; }
+    .bar .titik { background:#fff; box-shadow:0 2px 5px rgba(116,75,87,.18); }
+    .waktu,.volume { color:#a1848b; }
+    .kontrol button { background:#f8e5e9; color:#805968; box-shadow:0 3px 0 #e8c6d0; }
+    .kontrol button svg { fill:#805968; }
+    .kontrol .main { background:#e99ab3; border-radius:50%; box-shadow:0 5px 0 #d17f9a; }
+    .kontrol .main svg { fill:#fff; }
+    .kontrol .kecepatan { background:#f8e5e9; }
+    .kecepatan.aktif { background:#e99ab3 !important; color:#fff !important; }
+    .sakelar .rel { background:#f0dce2; box-shadow:inset 0 1px 2px rgba(116,75,87,.1); }
+    .sakelar input:checked+.rel { background:#c9dfcf; }
+    .sakelar .rel::after { background:#fff; box-shadow:0 1px 4px rgba(116,75,87,.18); }
+    #status,.balas-status { color:#b4778b; text-shadow:none; }
+    .penutup { background:#f9e2e9; color:#76545f; border:1px solid #efcbd7; box-shadow:0 4px 0 #edcbd5; }
+    .pil { background:#fff0d7; color:#805968; box-shadow:0 3px 0 #ead9bf; }
+    .pasang-ios { background:#fff; color:#876b73; border:1px solid #f0dce1; box-shadow:0 3px 0 #f0e0e4; }
+    .wa,.wa-tray,.vn { background:#fff; border:1px solid #f0dce1; box-shadow:0 4px 0 #f0e0e4; }
+    .wa textarea { color:#654b52; }
+    .wa textarea::placeholder { color:#b99aa2; }
+    .wa-btn { background:#f8e5e9; color:#805968; box-shadow:none; }
+    .wa-btn[aria-expanded="true"],.wa-kirim { background:#e99ab3; color:#fff; }
+    .vn-label { color:#b4778b; }
+    .vn-waktu { color:#9b7d84; }
+    .vn-play { background:#e99ab3; box-shadow:0 2px 0 #d17f9a; }
+    .vn-play svg { fill:#fff; }
+    .balas-judul { color:#a96c82; text-shadow:none; }
+    .boneka { padding-right:12px; margin-top:-1px; }
+    .boneka svg { width:175px; filter:drop-shadow(0 4px 0 rgba(174,117,133,.12)); }
+    .boneka-hias { width:142px; margin:-8px auto 12px 4px; position:relative; text-align:center; transform:rotate(-4deg); animation:teddy-melayang 3.8s ease-in-out infinite; }
+    .boneka-hias img { display:block; width:100%; height:auto; filter:drop-shadow(0 5px 4px rgba(174,117,133,.18)); }
+    .boneka-hias span { display:inline-block; margin-top:-8px; padding:2px 9px; background:#f8e3e9; border:1px dashed #d99aae; border-radius:20px; color:#a96c82; font-size:.72rem; font-weight:700; transform:rotate(3deg); }
+    .boneka-kiri { margin-right:8px; }
+    @keyframes teddy-melayang { 0%,100% { translate:0 0; } 50% { translate:0 -7px; } }
+    .redupan { background:#73545f; }
+    body.redup .redupan { opacity:.18; }
+    footer { padding-top:8px; font-size:.9rem; }
+    @media(max-width:380px) {
+      main { padding-left:16px; padding-right:16px; }
+      .boneka-hias { width:116px; }
+      .kartu .judul { font-size:1.18rem; }
+    }
+
+
+    /* Aksesori tambahan: stiker, pita, bunga, dan label ala scrapbook */
+    .aksesoris { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .stiker { position:absolute; overflow:visible; filter:drop-shadow(0 3px 0 rgba(159,105,122,.13)); }
+    .stiker-pita { width:78px; top:9%; left:calc(50% - 190px); transform:rotate(-17deg); }
+    .stiker-bunga { width:58px; top:29%; right:calc(50% - 205px); transform:rotate(13deg); }
+    .stiker-hati { width:43px; top:57%; left:calc(50% - 205px); transform:rotate(-12deg); }
+    .stiker-bintang { width:39px; top:75%; right:calc(50% - 202px); transform:rotate(11deg); }
+    .stiker-kupu { width:65px; top:88%; left:calc(50% - 185px); transform:rotate(8deg); }
+    .stiker-label { position:absolute; padding:5px 11px; border:1.5px dashed #d99aae; border-radius:5px 13px 5px 13px; color:#a96c82; background:#fff0d7; font:700 10px/1.2 Georgia,serif; letter-spacing:.4px; box-shadow:0 3px 0 rgba(174,117,133,.12); }
+    .label-satu { top:18%; right:calc(50% - 202px); transform:rotate(7deg); }
+    .label-dua { top:68%; left:calc(50% - 198px); background:#e8f0e8; border-color:#b9d1bf; color:#718e78; transform:rotate(-7deg); }
+    header { position:relative; }
+    header::before { content:""; position:absolute; width:48px; height:17px; top:-5px; right:18px; background:rgba(244,199,211,.78); transform:rotate(8deg); border-left:1px dashed #d99aae; border-right:1px dashed #d99aae; }
+    .pesan { position:relative; }
+    .pesan::after { content:""; position:absolute; width:18px; height:18px; right:13px; top:12px; border:2px solid #e6a5b8; border-radius:50%; opacity:.75; }
+    .daftar li { position:relative; }
+    .daftar li:nth-child(odd) .kartu::after { content:"✿"; position:absolute; right:12px; top:8px; color:#d58ca4; font-size:17px; opacity:.8; }
+    .daftar li:nth-child(even) .kartu::after { content:"♡"; position:absolute; right:14px; top:7px; color:#d58ca4; font-size:22px; }
+    .sampul { position:relative; }
+    .sampul::after { content:"✧"; position:absolute; right:5px; top:-13px; color:#e2b96e; font-size:31px; transform:rotate(12deg); }
+    .panel { position:relative; }
+    .panel::before { content:""; position:absolute; width:38px; height:12px; top:-6px; left:24px; background:#f2d6a6; opacity:.8; transform:rotate(-5deg); }
+    @media(max-width:520px) {
+      .stiker-pita { left:5px; top:12%; width:54px; }
+      .stiker-bunga { right:4px; top:34%; width:43px; }
+      .stiker-hati { left:5px; top:62%; width:32px; }
+      .stiker-bintang { right:5px; top:78%; width:29px; }
+      .stiker-kupu { left:8px; top:91%; width:48px; }
+      .label-satu { right:5px; top:21%; font-size:9px; }
+      .label-dua { left:5px; top:72%; font-size:9px; }
+    }
+    @media(prefers-reduced-motion: reduce) { .stiker { animation:none !important; } }
+    .aksesoris { display: block }
+    .boneka-hias { display: block }
+    .kucing svg { filter: drop-shadow(0 4px 0 rgba(174, 117, 133, .12)) }
+  </style>
+  <script>
+    /* pilih tema sebelum halaman digambar (tidak berkedip). tema: klasik | glass | pink; tersimpan di HP */
+    (function () {
+      var DAFTAR = ["klasik", "glass", "pink"];
+      var WARNA = { klasik: "#221a3b", glass: "#221a3b", pink: "#fff6f7" };
+      var PAKAI = { klasik: ["tema-klasik"], glass: ["tema-glass"], pink: ["tema-glass", "tema-pink"] };
+      function pasang(t) {
+        if (DAFTAR.indexOf(t) < 0) t = "pink";
+        ["tema-klasik", "tema-glass", "tema-pink"].forEach(function (id) {
+          var e = document.getElementById(id);
+          if (e) e.media = PAKAI[t].indexOf(id) >= 0 ? "all" : "not all";
+        });
+        document.documentElement.setAttribute("data-tema", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", WARNA[t]);
+        return t;
+      }
+      var t = "pink";
+      try { t = localStorage.getItem("dongeng.tema") || "pink"; } catch (e) {}
+      pasang(t);
+      window.setTema = function (x) {
+        x = pasang(x);
+        try { localStorage.setItem("dongeng.tema", x); } catch (e) {}
+        return x;
+      };
+    })();
+  </script>
 </head>
 
 <body>
@@ -1519,10 +1803,30 @@
   <div class="bintang" aria-hidden="true" id="bintang"></div>
   <div class="redupan" aria-hidden="true"></div>
 
+  <!-- Aksesori scrapbook tambahan -->
+  <div class="aksesoris" aria-hidden="true">
+    <svg class="stiker stiker-pita" viewBox="0 0 100 80"><path d="M48 36C28 8 4 12 12 35c7 17 25 12 36 5-9 21-2 31 9 25 12-7 3-20-4-27 24 13 39 4 34-10-5-14-25-8-39 8Z" fill="#ed91ad" stroke="#c87994" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="39" r="8" fill="#f8c8d5" stroke="#c87994" stroke-width="2"/></svg>
+    <svg class="stiker stiker-bunga" viewBox="0 0 100 100"><g fill="#f6c8d5" stroke="#d88da5" stroke-width="2"><ellipse cx="50" cy="23" rx="12" ry="19"/><ellipse cx="50" cy="77" rx="12" ry="19"/><ellipse cx="23" cy="50" rx="19" ry="12"/><ellipse cx="77" cy="50" rx="19" ry="12"/><ellipse cx="31" cy="31" rx="12" ry="18" transform="rotate(-45 31 31)"/><ellipse cx="69" cy="31" rx="12" ry="18" transform="rotate(45 69 31)"/><ellipse cx="31" cy="69" rx="12" ry="18" transform="rotate(45 31 69)"/><ellipse cx="69" cy="69" rx="12" ry="18" transform="rotate(-45 69 69)"/></g><circle cx="50" cy="50" r="13" fill="#f4d58e" stroke="#d5ad69" stroke-width="2"/></svg>
+    <svg class="stiker stiker-hati" viewBox="0 0 80 72"><path d="M40 65 8 34C-8 10 21-5 40 17 59-5 88 10 72 34Z" fill="#e98eaa" stroke="#c97892" stroke-width="3"/><path d="m20 26 9 8" stroke="#fff1f4" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg class="stiker stiker-bintang" viewBox="0 0 80 80"><path d="m40 4 9 24 25 2-19 16 6 25-21-14-21 14 6-25L6 30l25-2Z" fill="#f6d995" stroke="#d9b66d" stroke-width="3" stroke-linejoin="round"/></svg>
+    <svg class="stiker stiker-kupu" viewBox="0 0 100 80"><path d="M48 38C25 0 0 12 10 39c8 20 27 12 38 3-3 24-1 30 3 30s7-6 1-30c14 12 31 16 39-3C101 12 76 0 52 38Z" fill="#c9dfcf" stroke="#8eaf99" stroke-width="3"/><path d="M50 34q-8-17-2-24m4 24q8-17 2-24" fill="none" stroke="#8eaf99" stroke-width="2" stroke-linecap="round"/><ellipse cx="50" cy="43" rx="4" ry="15" fill="#8eaf99"/></svg>
+    <span class="stiker-label label-satu">sweet dreams</span>
+    <span class="stiker-label label-dua">made with love</span>
+  </div>
+
   <main>
     <!-- ============ HALAMAN UTAMA ============ -->
     <section id="utama">
       <header>
+        <div class="tema-wrap">
+          <button class="tombol-pojok" id="temaBtn" type="button" aria-haspopup="true" aria-expanded="false"
+            aria-controls="temaMenu" aria-label="Ganti tema" title="Ganti tema"><span data-ic="tema"></span></button>
+          <div class="tema-menu" id="temaMenu" role="radiogroup" aria-label="Tema tampilan" hidden>
+            <button class="tema-opsi" type="button" role="radio" aria-checked="false" data-tema="klasik"><span class="tema-sw" style="--sw1:#33275c;--sw2:#ff9db8"></span>tema awal</button>
+            <button class="tema-opsi" type="button" role="radio" aria-checked="false" data-tema="glass"><span class="tema-sw" style="--sw1:#4d6196;--sw2:#d6e4ff"></span>liquid glass</button>
+            <button class="tema-opsi" type="button" role="radio" aria-checked="false" data-tema="pink"><span class="tema-sw" style="--sw1:#f8dce4;--sw2:#ef9eb6"></span>pink teddy</button>
+          </div>
+        </div>
         <button class="tombol-pojok" id="redup" aria-pressed="false" aria-label="Mode redup" title="Mode redup"><span
             data-ic="kontras"></span></button>
         <div class="bulan" aria-hidden="true"><span></span><b></b><b></b></div>
@@ -1533,6 +1837,11 @@
         <button class="pasang" id="pasang" type="button">pasang di HP</button>
         <p class="pasang-ios" id="pasangIos">di iPhone: ketuk tombol Bagikan, lalu pilih "Tambah ke Layar Utama" biar bisa dibuka kayak aplikasi.</p>
       </header>
+
+      <div class="boneka-hias boneka-kiri" aria-hidden="true">
+        <img src="teddy-hat.png" alt="" width="1536" height="1536" loading="eager" decoding="async">
+        <span>teman boboo</span>
+      </div>
 
       <div class="pesan"><small>pesan malam ini</small>
         <p id="pesanMalam"></p>
@@ -1548,9 +1857,52 @@
 
       <div class="alat">
         <input class="cari" id="cari" type="search" placeholder="cari dongeng…" aria-label="Cari dongeng">
-        <div class="filter" id="filter">
-          <button class="aktif" data-f="semua">Semua</button>
-          <button data-f="fav"><span data-ic="hati"></span> Favorit</button>
+        <div class="baris-filter">
+          <div class="filter" id="filter">
+            <button class="aktif" data-f="semua">Semua</button>
+            <button data-f="fav"><span data-ic="hati"></span> Favorit</button>
+          </div>
+          <!-- kucing meringkuk di atas daftar: kalau Favorit dipilih dia senang, kalau diketuk dia mengeong -->
+          <div class="kucing" id="kucing" data-s="biasa" aria-hidden="true">
+            <svg viewBox="0 0 200 110" focusable="false">
+              <path class="k-ekor" d="M146 97C176 101 193 88 190 68C188 57 178 53 171 59" fill="none" stroke="#e8923f" stroke-width="10" stroke-linecap="round" />
+              <g class="k-napas">
+                <path d="M48 105Q38 105 40 92C44 70 66 60 100 60C134 60 156 70 160 92Q162 105 152 105Z" fill="#fcab5f" />
+                <path d="M52 78q-4 9-2 18M64 70q-4 10-3 22M148 78q4 9 2 18M136 70q4 10 3 22" fill="none" stroke="#e8923f" stroke-width="4" stroke-linecap="round" />
+                <ellipse cx="100" cy="88" rx="17" ry="15" fill="#fff0dc" />
+              </g>
+              <ellipse cx="100" cy="77" rx="24" ry="4.5" fill="#e8923f" opacity=".4" />
+              <g class="k-kepala">
+                <path class="k-kuping" d="M68 42C65 28 65 17 70 10C81 12 91 19 95 27Z" fill="#f29a4a" />
+                <path d="M132 42C135 28 135 17 130 10C119 12 109 19 105 27Z" fill="#f29a4a" />
+                <path d="M72 35C71 27 71 21 73 16C79 18 85 22 88 27Z" fill="#ff9db8" />
+                <path d="M128 35C129 27 129 21 127 16C121 18 115 22 112 27Z" fill="#ff9db8" />
+                <ellipse cx="100" cy="52" rx="35" ry="28" fill="#ffb36b" />
+                <path d="M100 25v8M91 27l2 7M109 27l-2 7" fill="none" stroke="#e8923f" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="73" cy="58" r="4.5" fill="#ff9db8" opacity=".55" />
+                <circle cx="127" cy="58" r="4.5" fill="#ff9db8" opacity=".55" />
+                <ellipse cx="93" cy="62" rx="10.5" ry="7.5" fill="#fff0dc" />
+                <ellipse cx="107" cy="62" rx="10.5" ry="7.5" fill="#fff0dc" />
+                <path d="M96.5 56.5h7q0 3.6-3.5 5.2q-3.5-1.600-3.500-5.200z" fill="#ff8fb0" />
+                <path d="M100 61.700v2.600M100 64.300q-3.500 3.500-7 .8M100 64.300q3.500 3.500 7 .8" fill="none" stroke="#3b2a40" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M82 64l-13-2M82 67.500l-13 3M118 64l13-2M118 67.500l13 3" stroke="#fff0dc" stroke-width="1.5" stroke-linecap="round" opacity=".9" />
+                <g class="mata-biasa">
+                  <g class="kedip"><ellipse cx="85" cy="49" rx="4.6" ry="5.6" fill="#3b2a40" /><circle cx="86.6" cy="47" r="1.6" fill="#fff" /></g>
+                  <g class="kedip"><ellipse cx="115" cy="49" rx="4.6" ry="5.6" fill="#3b2a40" /><circle cx="116.6" cy="47" r="1.6" fill="#fff" /></g>
+                </g>
+                <g class="mata-senang" fill="none" stroke="#3b2a40" stroke-width="2.8" stroke-linecap="round">
+                  <path d="M79 52q6-8 12 0" /><path d="M109 52q6-8 12 0" />
+                </g>
+              </g>
+              <ellipse cx="86" cy="101" rx="12" ry="7" fill="#fff0dc" />
+              <ellipse cx="114" cy="101" rx="12" ry="7" fill="#fff0dc" />
+              <path d="M82 99v4M87 98.500v5M92 99v4M108 99v4M113 98.500v5M118 99v4" stroke="#f0cba0" stroke-width="1.5" stroke-linecap="round" />
+              <g class="k-hati" fill="#ff9db8">
+                <path class="h1" d="M96 18c-4-6-12-1-6 5l6 5 6-5c6-6-2-11-6-5z" transform="translate(4 -4)" />
+                <path class="h2" d="M96 18c-4-6-12-1-6 5l6 5 6-5c6-6-2-11-6-5z" transform="translate(30 -8) scale(.8)" />
+              </g>
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -1567,6 +1919,49 @@
         <h2 id="dJudul"></h2>
       </div>
       <p class="pembuka" id="dPembuka"></p>
+
+      <!-- boneka beruang rebahan di atas pemutar: bangun / mendengar / tertidur -->
+      <div class="boneka" id="boneka" data-s="bangun" aria-hidden="true">
+        <svg viewBox="0 0 240 120" focusable="false">
+          <g class="b-napas">
+            <ellipse cx="150" cy="88" rx="72" ry="24" fill="#c98f5e" />
+            <circle cx="222" cy="86" r="7" fill="#a9703f" />
+            <ellipse cx="205" cy="101" rx="16" ry="11" fill="#a9703f" />
+            <ellipse cx="209" cy="101" rx="6.5" ry="5" fill="#f6dcbc" />
+          </g>
+          <g class="b-kepala">
+            <circle cx="52" cy="50" r="14" fill="#a9703f" />
+            <circle cx="100" cy="50" r="14" fill="#a9703f" class="b-telinga" />
+            <circle cx="52" cy="51" r="7" fill="#ff9db8" />
+            <circle cx="100" cy="51" r="7" fill="#ff9db8" />
+            <circle cx="76" cy="76" r="34" fill="#c98f5e" />
+            <ellipse cx="76" cy="89" rx="16" ry="11.5" fill="#f6dcbc" />
+            <ellipse cx="76" cy="83" rx="5.6" ry="4" fill="#3b2a40" />
+            <path d="M76 87v3.5M76 90.5q-4 4-8 .8M76 90.5q4 4 8 .8" fill="none" stroke="#3b2a40" stroke-width="2" stroke-linecap="round" />
+            <circle cx="50" cy="85" r="5.5" fill="#ff9db8" opacity=".75" />
+            <circle cx="102" cy="85" r="5.5" fill="#ff9db8" opacity=".75" />
+            <g class="mata-buka">
+              <g class="kedip"><circle cx="62" cy="73" r="3.8" fill="#3b2a40" /><circle cx="63.3" cy="71.7" r="1.3" fill="#fff" /></g>
+              <g class="kedip"><circle cx="90" cy="73" r="3.8" fill="#3b2a40" /><circle cx="91.3" cy="71.7" r="1.3" fill="#fff" /></g>
+            </g>
+            <g class="mata-tutup" fill="none" stroke="#3b2a40" stroke-width="2.6" stroke-linecap="round">
+              <path d="M56.5 73q5.5 5 11 0" /><path d="M84.5 73q5.5 5 11 0" />
+            </g>
+          </g>
+          <ellipse cx="55" cy="105" rx="17" ry="9.5" fill="#b87d4b" />
+          <ellipse cx="97" cy="105" rx="17" ry="9.5" fill="#b87d4b" />
+          <path d="M50 102v5M56 101v6M62 102v5M92 102v5M98 101v6M104 102v5" stroke="#a9703f" stroke-width="1.8" stroke-linecap="round" />
+          <g class="b-nada" fill="#8fc2ff" stroke="#8fc2ff" stroke-width="2" stroke-linecap="round">
+            <g class="n1"><ellipse cx="124" cy="46" rx="4.5" ry="3.2" transform="rotate(-20 124 46)" stroke="none" /><path d="M128 45V32q5 1.5 6 7" fill="none" /></g>
+            <g class="n2" fill="#ff9db8" stroke="#ff9db8"><ellipse cx="144" cy="56" rx="4.5" ry="3.2" transform="rotate(-20 144 56)" stroke="none" /><path d="M148 55V42q5 1.5 6 7" fill="none" /></g>
+          </g>
+          <g class="b-z" fill="#ffd36b" font-family="Chewy, 'Baloo 2', sans-serif">
+            <text class="z1" x="120" y="44" font-size="16">z</text>
+            <text class="z2" x="134" y="32" font-size="20">z</text>
+            <text class="z3" x="152" y="18" font-size="25">z</text>
+          </g>
+        </svg>
+      </div>
 
       <div class="panel" id="pemutar">
         <audio id="player" preload="metadata"></audio>
@@ -1726,7 +2121,7 @@ const DONGENG_STATIS = [
     gambar: "gambar/bintang-jatuh.jpg",
     file: "audio/bintang jatuh.m4a"
   },
-  {
+   {
     ikon: "bunga",
     judul: "bungae edelweis terakhir",
     pembuka: "semoga cinta kita abadi seperti bunga edelweiss",
@@ -1734,27 +2129,27 @@ const DONGENG_STATIS = [
     file: "audio/bunga edelweis.m4a"
   },
   {
-    ikon: "hati",
-    judul: "kenal tanpa sengaja",
-    pembuka: "kenalnya tanpa sengaja, tapi sayangnyaa sayangg bangett",
+    ikon: "bunga",
+    judul: "cinta di bawah pohon sakura",
+    pembuka: "kisah tentang dua orang yang ga sengaja ketemu di bawah pohon sakura, dan..... no no spoiler yaaa",
     gambar: "gambar/kenal-tanpa-sengaja.jpg",
-    file: ""   // <- isi nama file audionya, contoh: "audio/kenal tanpa sengaja.m4a"
+    file: "audio/bunga-sakura.m4a"   // <- isi nama file audionya, contoh: "audio/kenal tanpa sengaja.m4a"
   },
 
   /* ---- dongeng lain (audio menyusul, isi "file" kalau sudah ada) ---- */
   {
-    ikon: "bulan",
+    ikon: "kilau",
     judul: "malin kundang",
-    pembuka: "ceritanya tentang anak yang lupa pulang, tapi kamu tenang aja sayangg, aku gaa akan lupa jalan pulang ke kamuu",
+    pembuka: "ceritanya tentang anak yang lupa pulang, tapi kamu tenang ajaa sayangg, aku gaa akan pernahh lupa jalan pulang ke kamuu",
     gambar: "gambar/malin-kundang.jpg",
-    file: ""
+    file: "audio/malin-kundang.m4a"
   },
   {
-    ikon: "bunga",
-    judul: "bawang merah bawang putih",
-    pembuka: "yang baik hati pasti dapet hadiah terindah, kayak aku yang dapet kamuu, hehee",
-    gambar: "gambar/bawang-merah-bawang-putih.jpg",
-    file: ""
+    ikon: "mahkota",
+    judul: "upin dan ipin",
+    pembuka: "dongeng ini menceritakan tentang upin dan ipin yang melihat sebuah lentera berkilau di tengah hutan, dan mereka..... cie penasaran yee dengerin sampai habiss yaa, hahahha",
+    gambar: "image/upin-ipin.jpg",
+    file: "audio/upin-ipin.m4a"
   },
   {
     ikon: "daun",
@@ -1773,17 +2168,18 @@ const DONGENG_STATIS = [
   {
     ikon: "daun",
     judul: "kelinci dan kura-kura",
-    pembuka: "pelan-pelan juga gaa apa-apa asal sampai, sama kayak kita, jalan pelan tapi pasti, yuk boboo sambil dengerin",
+    pembuka: "pelan-pelan juga gapapaa asal sampai, sama kayak kita, jalan pelan tapi pasti, yuk boboo sambil dengerinn dongengnyaaa",
     gambar: "gambar/kelinci-kura-kura.jpg",
     file: ""
   },
   {
     ikon: "mahkota",
     judul: "cinderella",
-    pembuka: "sepatu kacanya pas banget cuma di satu kaki, sama kayak hatiku yang pas banget cuma sama kamuu",
+    pembuka: "sepatu kacanya pas banget cuma di satu kaki, sama kayak hatiku yang pas banget cuma samaa kamuu",
     gambar: "gambar/cinderella.jpg",
     file: ""
-  }
+      },
+ 
 ];
 let dongeng = [];   // daftar yang dipakai halaman; diisi oleh muatDongeng() di bagian bawah
 
@@ -1795,6 +2191,7 @@ const PENUTUP_ISI   = "good nightt sayangg, mimpi indah yaa, boboo yang nyenyakk
 const $ = id => document.getElementById(id);
 const player = $("player");
 const ICON = {
+  tema:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8.4-9-8.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.2" r="1"/><circle cx="15" cy="7.6" r="1"/>',
   lanjut:'<path d="M5 5l9 7-9 7z"/><path d="M18 5v14"/>',
   bulan:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   bintang:'<path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.1 6.4L12 17.4l-5.700 3.1 1.1-6.4L2.8 9.6l6.4-.9z"/>',
@@ -1928,8 +2325,35 @@ $("filter").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   filterMode = b.dataset.f;
   [...$("filter").children].forEach(x => x.classList.toggle("aktif", x === b));
+  $("kucing").dataset.s = filterMode === "fav" ? "senang" : "biasa";
   gambarDaftar();
 };
+$("kucing").querySelector("svg").addEventListener("click", () => {
+  const k = $("kucing");
+  k.classList.remove("mengeong"); void k.offsetWidth; k.classList.add("mengeong");
+  if (k.dataset.s !== "senang") {          // diketuk: senang sebentar
+    k.dataset.s = "senang"; clearTimeout(k._t);
+    k._t = setTimeout(() => { k.dataset.s = filterMode === "fav" ? "senang" : "biasa"; }, 2200);
+  }
+});
+$("kucing").addEventListener("animationend", e => { if (e.target.tagName === "svg") $("kucing").classList.remove("mengeong"); });
+
+/* ---------- ganti tema ---------- */
+const temaBtn = $("temaBtn"), temaMenu = $("temaMenu");
+function tandaiTema(t){ temaMenu.querySelectorAll("[data-tema]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.tema === t))); }
+function tutupTema(){ temaMenu.hidden = true; temaBtn.setAttribute("aria-expanded", "false"); }
+temaBtn.onclick = () => {
+  const buka = temaMenu.hidden;
+  temaMenu.hidden = !buka;
+  temaBtn.setAttribute("aria-expanded", String(buka));
+};
+temaMenu.onclick = e => {
+  const b = e.target.closest("[data-tema]"); if (!b) return;
+  tandaiTema(window.setTema(b.dataset.tema)); tutupTema(); temaBtn.focus();
+};
+document.addEventListener("click", e => { if (!e.target.closest(".tema-wrap")) tutupTema(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !temaMenu.hidden) { tutupTema(); temaBtn.focus(); } });
+tandaiTema(document.documentElement.dataset.tema);
 
 /* ---------- mode redup ---------- */
 function setRedup(on){
@@ -2180,7 +2604,7 @@ function buka(i, langsungPutar){
   $("penutupIsi").textContent = PENUTUP_ISI + " — " + NAMA_KAMU;
   $("penutup").style.display = "none";
   resetBalas();
-  pasangVN(d);
+  pasangVN(d); resetBoneka();
   $("status").textContent = "";
   const p = progres[d.judul];
   pulihPosisi = p && p.t > 3 ? p.t : null;
@@ -2193,8 +2617,31 @@ function buka(i, langsungPutar){
   window.scrollTo(0, 0); sesiMedia();
   if (langsungPutar) player.play().catch(() => {});
 }
+/* ---------- boneka beruang: bangun, mendengar, lalu tertidur ---------- */
+const boneka = $("boneka"), DETIK_TIDUR = 150;   // lama mendengar sebelum dia tertidur (detik); ubah sesukamu
+let dengarDetik = 0, tAkhir = 0, selesai = false;
+const setBoneka = s => { if (boneka.dataset.s !== s) boneka.dataset.s = s; };
+function resetBoneka(){ dengarDetik = 0; tAkhir = 0; selesai = false; setBoneka("bangun"); }
+player.addEventListener("play", () => {
+  if (selesai || player.currentTime < 2) { dengarDetik = 0; selesai = false; }
+  tAkhir = player.currentTime;
+  setBoneka(dengarDetik >= DETIK_TIDUR ? "tidur" : "dengar");
+});
+player.addEventListener("pause", () => { if (!player.ended && boneka.dataset.s !== "tidur") setBoneka("bangun"); });
+player.addEventListener("ended", () => { selesai = true; setBoneka("tidur"); });
+player.addEventListener("timeupdate", () => {
+  const d = player.currentTime - tAkhir; tAkhir = player.currentTime;
+  if (player.paused) return;
+  if (d > 0 && d < 2) dengarDetik += d / (player.playbackRate || 1);
+  if (fadeFaktor < 1 || dengarDetik >= DETIK_TIDUR) setBoneka("tidur");
+});
+boneka.querySelector("svg").addEventListener("click", () => {
+  boneka.classList.remove("lompat"); void boneka.offsetWidth; boneka.classList.add("lompat");
+});
+boneka.addEventListener("animationend", e => { if (e.target.tagName === "svg") boneka.classList.remove("lompat"); });
+
 $("kembali").onclick = () => {
-  player.pause(); vn.pause(); simpanProgres(true);
+  player.pause(); vn.pause(); simpanProgres(true); resetBoneka();
   $("detail").style.display = "none"; $("utama").style.display = "block";
   aktif = -1; gambarDaftar(); window.scrollTo(0, 0);
 };
